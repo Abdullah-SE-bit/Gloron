@@ -1,0 +1,32 @@
+# Publish the deployment source. Keep other workspace files local by default.
+/*
+!/.gitignore
+!/app/
+!/components/
+!/lib/
+!/public/
+!/next.config.ts
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+
+# Only the styles imported by the app are needed from the prototype.
+!/design/
+/design/*
+!/design/prototypes/
+!/design/tokens/
+/design/prototypes/*
+/design/tokens/*
+!/design/prototypes/about.css
+!/design/prototypes/preview.css
+!/design/tokens/design-tokens.css
+
+/app/studio/
+/components/studio.tsx
+.env*
+*.pem
+*.key
+*.pfx
+*.p12
+*.tsbuildinfo
+next-env.d.ts

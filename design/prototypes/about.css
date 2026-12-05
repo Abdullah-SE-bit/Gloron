@@ -1,0 +1,203 @@
+.about-page {
+  --about-canvas: var(--color-canvas);
+  --about-surface: var(--color-surface);
+  --about-ink: var(--color-text);
+  --about-muted: var(--color-muted);
+  --about-rule: var(--color-rule);
+  --about-focus: var(--color-focus);
+  background: var(--about-canvas);
+  color: var(--about-ink);
+}
+
+.about-page h1, .about-page h2, .about-page h3 { text-wrap: pretty; }
+.about-page :focus-visible { outline-color: var(--about-focus); }
+.about-muted { color: var(--about-muted); }
+.about-hero { --about-focus: var(--color-focus-inverse); }
+
+.about-introduction {
+  max-width: 42ch;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.4;
+}
+
+.about-story, .about-approach, .about-reach, .about-close {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--layout-gap);
+}
+.about-story { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; }
+.about-name {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(var(--space-5), 4vw, var(--space-12));
+  background: var(--about-surface);
+  border: 1px solid var(--about-rule);
+  border-radius: var(--radius-graphic);
+}
+.about-name-equation { display: grid; }
+.about-name-equation > span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--about-rule);
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: var(--weight-strong);
+}
+.about-name-wordmark {
+  width: min(70%, 14rem);
+  height: auto;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-dark);
+}
+.about-name-mark { color: var(--color-warning); }
+.about-name figcaption { font-size: var(--size-caption); color: var(--about-muted); }
+
+.about-purpose {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.about-purpose section { padding: clamp(var(--space-5), 4vw, var(--space-12)); border-top: 3px solid; }
+.about-purpose h2 { margin-bottom: var(--space-3); }
+.about-purpose p { max-width: 47ch; }
+.about-purpose .about-mission { background: var(--about-surface); border-color: var(--color-graphic-sage-back); }
+.about-purpose .about-vision {
+  background: var(--color-graphic-sage-front);
+  border-color: var(--color-graphic-amber-mid);
+  color: var(--about-ink);
+}
+
+.about-value-list, .about-founder-list, .about-timeline, .about-markets ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.about-value-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--layout-gap);
+  margin-top: var(--space-6);
+}
+.about-value-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--about-rule);
+}
+.about-value-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-value-list p, .about-timeline p { margin-top: var(--space-2); color: var(--about-muted); }
+
+.about-leadership { background: var(--about-surface); }
+.about-founder-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-block: var(--space-6);
+}
+.about-founder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--about-rule);
+}
+.about-founder h3 { margin-bottom: var(--space-1); }
+.about-founder .about-muted { margin-top: var(--space-2); }
+.about-portrait {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-control);
+  background: var(--color-graphic-sage-front);
+  color: var(--color-link);
+  font-weight: var(--weight-strong);
+}
+
+.about-approach { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.about-approach { background: var(--about-surface); }
+.about-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-bottom: var(--space-7);
+}
+.about-timeline li:last-child { padding-bottom: 0; }
+.about-timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 1.25rem;
+  border-left: 1px solid var(--about-rule);
+}
+.about-step-number {
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-size: var(--size-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-strong);
+}
+.about-timeline h3 { padding-top: var(--space-2); }
+@media (min-width: 801px) {
+  .about-approach-intro { position: sticky; top: var(--space-8); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about-timeline .about-step-number {
+      animation: about-step-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+@keyframes about-step-arrival {
+  from { transform: scale(.9); background-color: var(--color-graphic-sage-front); }
+  to { transform: scale(1); background-color: var(--color-action); }
+}
+
+.about-reach { align-items: center; }
+.about-markets { border-left: 2px solid var(--color-graphic-amber-mid); padding-inline-start: var(--space-5); }
+.about-markets ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+}
+.about-close {
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--color-graphic-sage-front);
+}
+.about-close .secondary {
+  border-color: var(--color-border);
+}
+.about-close .secondary:hover { background: var(--about-surface); }
+
+@media (max-width: 800px) {
+  .about-story, .about-approach, .about-reach, .about-close { grid-template-columns: minmax(0, 1fr); }
+  .about-name { max-width: 28rem; }
+}
+@media (max-width: 600px) {
+  .about-purpose, .about-value-list, .about-founder-list { grid-template-columns: minmax(0, 1fr); }
+  .about-founder-list { row-gap: 0; }
+  .about-close .row-actions { align-items: stretch; flex-direction: column; }
+}

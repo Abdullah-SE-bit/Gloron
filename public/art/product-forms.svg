@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 480">
+  <defs>
+    <clipPath id="sage">
+      <path d="M0 0h230v310H0z"/>
+    </clipPath>
+    <clipPath id="amber">
+      <path d="M230 0h230v310H230z"/>
+    </clipPath>
+    <!-- The two ends leave a gap where the lower trace passes beneath the crossing. -->
+    <path id="loop" d="m217 168-45 40h-45l-42-42v-20l42-42h45l116 104h45l42-42v-20l-42-42h-45l-45 40"/>
+  </defs>
+
+  <rect width="620" height="480" rx="24" fill="#24362b"/>
+  <g transform="translate(0 27) scale(1.347826)" fill="none" stroke-linejoin="round">
+    <g stroke-width="16" transform="translate(0 5)">
+      <use href="#loop" stroke="#78907e" clip-path="url(#sage)"/>
+      <use href="#loop" stroke="#947644" clip-path="url(#amber)"/>
+    </g>
+    <g stroke-width="12">
+      <use href="#loop" stroke="#c7d6bd" clip-path="url(#sage)"/>
+      <use href="#loop" stroke="#efc76f" clip-path="url(#amber)"/>
+    </g>
+  </g>
+</svg>
