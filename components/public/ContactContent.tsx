@@ -1,3 +1,6 @@
+import { AtSign, Mail } from "lucide-react";
+import { CONTACT_EMAIL, extraServices, socialLinks } from "../../lib/site";
+
 export default function ContactContent({
   consultation = false,
 }: {
@@ -18,13 +21,6 @@ export default function ContactContent({
             </a>
           </div>
         </div>
-        <img
-          src="/art/contact-art.svg"
-          width="620"
-          height="480"
-          alt=""
-          fetchPriority="high"
-        />
       </section>
       <section
         id="request"
@@ -39,10 +35,6 @@ export default function ContactContent({
             {consultation
               ? "A founder reviews your request and follows up to arrange a time."
               : "We discuss your scope before preparing a private quotation."}
-          </p>
-          <p className="notice">
-            Local preview. Use sample details. The form simulates a request
-            without sending email.
           </p>
         </div>
         <div>
@@ -70,7 +62,7 @@ export default function ContactContent({
             data-mode={mode}
             data-submit-label={submitLabel}
           >
-            <p>All four fields are required.</p>
+            <p>All fields are required except phone.</p>
             <div
               id="error-summary"
               className="notice"
@@ -85,6 +77,7 @@ export default function ContactContent({
                   name="name"
                   type="text"
                   autoComplete="name"
+                  maxLength={100}
                   required
                   aria-describedby="name-error"
                 />
@@ -97,6 +90,7 @@ export default function ContactContent({
                   name="email"
                   type="email"
                   autoComplete="email"
+                  maxLength={254}
                   required
                   aria-describedby="email-error"
                 />
@@ -109,6 +103,7 @@ export default function ContactContent({
                   name="country"
                   type="text"
                   autoComplete="country-name"
+                  maxLength={100}
                   required
                   aria-describedby="country-error"
                 />
@@ -153,9 +148,51 @@ export default function ContactContent({
                       Business process automation
                     </option>
                   </optgroup>
+                  {extraServices.map((family) => (
+                    <optgroup key={family.id} label={family.heading}>
+                      {family.items.map((item) => (
+                        <option key={item.title} value={item.title}>
+                          {item.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
                 <span className="err" id="service-error"></span>
               </div>
+              <div className="intake-field">
+                <label htmlFor="phone">Phone number (optional)</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={30}
+                  aria-describedby="phone-error"
+                />
+                <span className="err" id="phone-error"></span>
+              </div>
+              <div className="intake-field">
+                <label htmlFor="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  maxLength={5000}
+                  required
+                  aria-describedby="message-error"
+                />
+                <span className="err" id="message-error"></span>
+              </div>
+              {/* Honeypot: hidden from people, filled in by simple bots. */}
+              <input
+                name="_honey"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                hidden
+              />
             </fieldset>
             <p>
               <a className="" href={`/privacy?from=${mode}`}>
@@ -177,44 +214,37 @@ export default function ContactContent({
             </div>
             <p id="form-status" role="status" tabIndex={-1}></p>
             <p id="intake-unavailable">
-              This preview requires JavaScript to try the form. A live contact
-              channel is pending verification.
+              The form needs JavaScript. You can email {CONTACT_EMAIL} instead.
             </p>
           </form>
-          <details className="simulation" data-preview-only="" hidden>
-            <summary>Developer preview: simulate a failed request</summary>
-            <button
-              type="button"
-              id="simulate"
-              className="secondary"
-              aria-pressed="false"
-            >
-              Simulate next send failing
-            </button>
-          </details>
         </div>
       </section>
       <section className="shell section split">
         <h2>Other ways to reach us</h2>
         <div className="paragraphs">
-          <p>Example contact details for design review.</p>
           <dl className="contact-channels">
             <div>
-              <dt>Email Gloron</dt>
-              <dd>hello@gloron.example</dd>
+              <dt>
+                <Mail aria-hidden="true" size={18} />
+                Email
+              </dt>
+              <dd>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </dd>
             </div>
-            <div>
-              <dt>Call Gloron</dt>
-              <dd>https://example.com/contact/phone</dd>
-            </div>
-            <div>
-              <dt>Message us on WhatsApp</dt>
-              <dd>https://example.com/contact/whatsapp</dd>
-            </div>
-            <div>
-              <dt>Gloron on LinkedIn</dt>
-              <dd>https://example.com/contact/linkedin</dd>
-            </div>
+            {socialLinks.map(([label, href]) => (
+              <div key={label}>
+                <dt>
+                  <AtSign aria-hidden="true" size={18} />
+                  {label}
+                </dt>
+                <dd>
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {href.replace(/^https:\/\/(www\.)?/, "")}
+                  </a>
+                </dd>
+              </div>
+            ))}
           </dl>
         </div>
       </section>

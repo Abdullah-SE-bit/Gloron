@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { observeMotion, animateFeedback } from "../lib/motion";
 
 function followLegacyRoute() {
   const hash = location.hash;
@@ -37,34 +36,8 @@ export default function SiteInteractions({ studio }: { studio: boolean }) {
     if (!studio && followLegacyRoute()) return;
     const controller = new AbortController();
     const signal = controller.signal;
-    const menu = document.querySelector<HTMLDetailsElement>(".mobile-menu");
-    const summary = menu?.querySelector("summary");
     const content = document.getElementById("main");
     if (!content) return;
-
-    menu?.addEventListener(
-      "click",
-      (event) => {
-        if (
-          !(event.target instanceof Element) ||
-          !event.target.closest("nav a")
-        )
-          return;
-        menu.open = false;
-        summary?.focus({ preventScroll: true });
-      },
-      { signal },
-    );
-    document.addEventListener(
-      "keydown",
-      (event) => {
-        if (event.key === "Escape" && menu?.open) {
-          menu.open = false;
-          summary?.focus();
-        }
-      },
-      { signal },
-    );
 
     function focusSection() {
       const id = location.hash.slice(1);
@@ -106,48 +79,6 @@ export default function SiteInteractions({ studio }: { studio: boolean }) {
       { signal },
     );
 
-    function enhanceProcess() {
-      const controls = content?.querySelector<HTMLElement>(
-        "[data-process-controls]",
-      );
-      const fallback = content?.querySelector<HTMLElement>(
-        "[data-process-fallback]",
-      );
-      if (controls && fallback) {
-        controls.hidden = false;
-        fallback.hidden = true;
-      }
-    }
-    enhanceProcess();
-    const processWatcher = studio
-      ? new MutationObserver(enhanceProcess)
-      : undefined;
-    processWatcher?.observe(content, { childList: true, subtree: true });
-    content.addEventListener(
-      "click",
-      (event) => {
-        if (!(event.target instanceof Element)) return;
-        const stage = event.target.closest<HTMLButtonElement>("[data-stage]");
-        const process = stage?.closest(".home-process");
-        const explanation = process?.querySelector<HTMLElement>("#explanation");
-        if (
-          !stage ||
-          !process ||
-          !explanation ||
-          stage.getAttribute("aria-pressed") === "true"
-        )
-          return;
-        process
-          .querySelectorAll("[data-stage]")
-          .forEach((button) =>
-            button.setAttribute("aria-pressed", String(button === stage)),
-          );
-        explanation.textContent = stage.dataset.stage ?? "";
-        animateFeedback(explanation);
-      },
-      { signal },
-    );
-
     const returnLink = content.querySelector<HTMLAnchorElement>(
       ".privacy-return-link",
     );
@@ -159,12 +90,7 @@ export default function SiteInteractions({ studio }: { studio: boolean }) {
           ? "Return to consultation request"
           : "Return to project inquiry";
     }
-    const stopMotion = observeMotion(content);
-    return () => {
-      controller.abort();
-      processWatcher?.disconnect();
-      stopMotion();
-    };
+    return () => controller.abort();
   }, [studio]);
   return null;
 }

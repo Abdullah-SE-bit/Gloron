@@ -21,13 +21,6 @@ export default function AboutContent({
               </a>
             </div>
           </div>
-          <img
-            src="/art/about-art.svg"
-            width="620"
-            height="480"
-            alt=""
-            fetchPriority="high"
-          />
         </section>
 
         <section
