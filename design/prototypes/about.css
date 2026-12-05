@@ -126,6 +126,75 @@
   color: var(--color-link);
   font-weight: var(--weight-strong);
 }
+.about-founder--with-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--about-rule);
+  border-radius: var(--radius-graphic);
+  background: var(--about-surface);
+}
+.about-founder--with-portrait .about-portrait {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  border-radius: 0;
+  background: var(--about-canvas);
+}
+.about-portrait > img {
+  position: absolute;
+  top: var(--portrait-top, 2.5%);
+  left: 50%;
+  width: var(--portrait-width, 100%);
+  max-width: none;
+  height: auto;
+  translate: -50%;
+}
+.about-portrait--abdullah { --portrait-width: 111%; --portrait-top: -15.3%; }
+.about-portrait--shaheer { --portrait-width: 114%; --portrait-top: -4.6%; }
+
+.about-founder-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(var(--space-4), 2vw, var(--space-7));
+}
+.about-founder-role { font-weight: var(--weight-strong); }
+.about-founder-details .about-muted { margin-block: var(--space-3) var(--space-6); }
+.about-founder-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--about-rule);
+}
+.about-founder-social a {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-target-min);
+  height: var(--control-target-min);
+  border: 1px solid var(--about-rule);
+  border-radius: 50%;
+  color: var(--about-ink);
+}
+.about-founder-social a:hover { background: var(--about-canvas); border-color: currentColor; }
+.about-founder-social svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
 
 .about-approach { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
 .about-approach { background: var(--about-surface); }
@@ -199,5 +268,10 @@
 @media (max-width: 600px) {
   .about-purpose, .about-value-list, .about-founder-list { grid-template-columns: minmax(0, 1fr); }
   .about-founder-list { row-gap: 0; }
+  .about-founder-list--cards {
+    gap: var(--space-5);
+    max-width: 26rem;
+    margin-inline: auto;
+  }
   .about-close .row-actions { align-items: stretch; flex-direction: column; }
 }
