@@ -51,13 +51,13 @@ function Field({ still }: { still: boolean }) {
     now.x = ease(now.x, narrow ? 0 : sceneTarget.x, 2.4);
     now.dim = ease(now.dim, sceneTarget.dim * (narrow ? 0.5 : 1), 3);
     // Paused before the particles finished assembling: show them assembled.
-    if (paused) clock.current = Math.max(clock.current, 2.4);
+    if (paused) clock.current = Math.max(clock.current, 1.1);
     else if (!still) clock.current += dt;
 
     const { uniforms, group } = field;
     uniforms.uTime.value = still ? 4 : clock.current;
     uniforms.uShape.value = now.shape;
-    uniforms.uIntro.value = still ? 1 : MathUtils.smootherstep(clock.current, 0.1, 2.4);
+    uniforms.uIntro.value = still ? 1 : MathUtils.smootherstep(clock.current, 0, 1.1);
     uniforms.uSpin.value = GLOBE_SPIN + Math.sin(uniforms.uTime.value * 0.09) * 0.28 + pointer.current.x * 0.25;
     uniforms.uTilt.value = GLOBE_TILT + pointer.current.y * 0.18;
     field.size.value = 3 * gl.getPixelRatio() * (narrow ? 0.85 : 1);
@@ -96,7 +96,7 @@ export default function SceneCanvas() {
     <Canvas
       aria-hidden="true"
       camera={{ position: [0, 0, 9], fov: 42 }}
-      dpr={[1, 1.75]}
+      dpr={[1, window.innerWidth < 900 ? 1.25 : 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       frameloop={still ? "demand" : visible ? "always" : "never"}
       onCreated={() => document.documentElement.setAttribute("data-scene-ready", "")}

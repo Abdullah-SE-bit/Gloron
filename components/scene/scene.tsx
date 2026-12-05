@@ -37,9 +37,23 @@ export default function Scene() {
   const path = usePathname();
   const [supported, setSupported] = useState(false);
 
+  // The text and links come first; the 3D engine is fetched once the page has loaded.
   useEffect(() => {
-    const probe = document.createElement("canvas");
-    setSupported(Boolean(probe.getContext("webgl2")));
+    const { connection } = navigator as { connection?: { saveData?: boolean; effectiveType?: string } };
+    if (connection?.saveData || connection?.effectiveType?.includes("2g")) return;
+    let timer: number | undefined;
+    const start = () => {
+      timer = window.setTimeout(() => {
+        const probe = document.createElement("canvas");
+        setSupported(Boolean(probe.getContext("webgl2")));
+      }, 600);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
   }, []);
 
   useEffect(() => {

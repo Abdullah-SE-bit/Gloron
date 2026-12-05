@@ -329,18 +329,15 @@ details:not(.mobile-menu) p { padding-bottom: var(--space-4); color: var(--color
 .page { display: flex; flex-direction: column; flex: 1; }
 .page-wipe { position: fixed; inset: 0 0 auto; z-index: 30; height: 2px; background: var(--color-signal); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .page { animation: page-in 600ms ease-out backwards; }
-  .page-wipe { animation: wipe 900ms var(--ease-out); }
-  .rise-words > span { animation: rise 900ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 70ms + 150ms); }
-  .hero:not(.hero-home) h1 { animation: rise 800ms var(--ease-out) backwards; }
-  .hero-home .lead, .hero-home .row-actions { animation: rise 900ms var(--ease-out) 650ms backwards; }
+  .page-wipe { animation: wipe 500ms var(--ease-out); }
+  .rise-words > span { animation: rise 450ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 30ms); }
+  .hero:not(.hero-home) h1 { animation: rise 400ms var(--ease-out) backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-@keyframes page-in { from { opacity: 0; } }
 @keyframes wipe { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-@keyframes rise { from { opacity: 0; transform: translateY(0.45em); } }
+@keyframes rise { from { transform: translateY(0.35em); } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-0.75rem); } }
 
 /* Phones and small tablets. Kept last so these win over the rules above. */
@@ -388,6 +385,9 @@ details:not(.mobile-menu) p { padding-bottom: var(--space-4); color: var(--color
   .brief { padding: var(--space-5); }
   .brief .row-actions { flex-direction: column; align-items: stretch; }
   .brief .copy-email { align-self: center; }
+
+  *, *::before, *::after { backdrop-filter: none !important; }
+  .site-header[data-scrolled] { background: var(--color-ground); }
 
   .footer { padding-top: var(--space-7); }
   .footer-base { padding-bottom: 0; }
