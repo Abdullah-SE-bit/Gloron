@@ -1,4 +1,5 @@
 import type { PreviewRevision } from "../../lib/preview-revision";
+import FounderCards from "./FounderCards";
 
 export default function AboutContent({
   revision,
@@ -225,52 +226,7 @@ export default function AboutContent({
           </ul>
         </section>
 
-        <section
-          className="shell section about-leadership"
-          aria-labelledby="about-founders-heading"
-        >
-          <h2 id="about-founders-heading" tabIndex={-1}>
-            Meet our founders
-          </h2>
-          <ul className="about-founder-list" role="list">
-            <li className="about-founder">
-              <div>
-                <h3>Taha Sohail</h3>
-                <p>Co-Founder &amp; Chief Executive Officer</p>
-                <p className="about-muted">
-                  Business direction and client relationships
-                </p>
-              </div>
-              <span className="about-portrait" aria-hidden="true">
-                TS
-              </span>
-            </li>
-            <li className="about-founder">
-              <div>
-                <h3>Muhammad Abdullah Adnan</h3>
-                <p>Co-Founder &amp; Chief Technology Officer</p>
-                <p className="about-muted">
-                  Technical direction and engineering
-                </p>
-              </div>
-              <span className="about-portrait" aria-hidden="true">
-                MAA
-              </span>
-            </li>
-            <li className="about-founder">
-              <div>
-                <h3>Muhammad Shaheer</h3>
-                <p>Co-Founder &amp; Chief Operating Officer</p>
-                <p className="about-muted">
-                  Operations and delivery coordination
-                </p>
-              </div>
-              <span className="about-portrait" aria-hidden="true">
-                MS
-              </span>
-            </li>
-          </ul>
-        </section>
+        <FounderCards />
 
         <section
           className="shell section about-approach"
