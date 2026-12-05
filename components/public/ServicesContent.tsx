@@ -1,5 +1,6 @@
 import type { PreviewRevision } from "../../lib/preview-revision";
 import { extraServices, techGroups } from "../../lib/site";
+import ServiceArt from "../service-art";
 
 export default function ServicesContent({
   revision,
@@ -404,6 +405,7 @@ export default function ServicesContent({
             <div className="service-grid">
               {family.items.map((item) => (
                 <article key={item.title} className="service-card">
+                  <ServiceArt title={item.title} />
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                   <ul>
