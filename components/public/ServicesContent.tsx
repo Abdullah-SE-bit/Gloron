@@ -18,17 +18,6 @@ export default function ServicesContent({
         />
       </section>
       <div className="shell service-catalogue">
-        <nav
-          className="row-actions catalogue-links"
-          aria-label="Service families"
-        >
-          <a className="secondary" href="/services#service-software-heading">
-            Software engineering
-          </a>
-          <a className="secondary" href="/services#service-ai-heading">
-            AI &amp; automation
-          </a>
-        </nav>
         <section
           className="service-family service-software"
           aria-labelledby="service-software-heading"

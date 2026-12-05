@@ -34,7 +34,7 @@ export default function HomeContent({
           </div>
         </div>
         <img
-          src="/art/product-forms.svg"
+          src="/art/home-neural-globe.svg"
           width="620"
           height="480"
           alt=""
