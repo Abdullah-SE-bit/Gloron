@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "../design/tokens/design-tokens.css";
 import "../design/prototypes/preview.css";
+import "./header.css";
 import "./motion.css";
 
 export const metadata: Metadata = {
