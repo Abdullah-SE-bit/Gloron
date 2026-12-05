@@ -2,6 +2,12 @@
 export const CONTACT_EMAIL = "team@astsolutions.dev";
 export const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
+export const WHATSAPP_DISPLAY = "+92 314 4807068";
+// wa.me takes the number with country code and no spaces or plus sign.
+export const whatsappLink = (text: string) =>
+  `https://wa.me/${WHATSAPP_DISPLAY.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(text)}`;
+export const WHATSAPP_URL = whatsappLink("Hi Gloron, I'd like to talk about a project.");
+
 export const socialLinks = [
   ["LinkedIn", "https://www.linkedin.com/company/ai-software-technology-solutions"],
   ["Instagram", "https://instagram.com/ast.dev"],

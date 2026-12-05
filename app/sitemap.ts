@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/contact",
     "/consultation",
+    "/plan",
     "/privacy",
     "/terms",
     "/cookies",

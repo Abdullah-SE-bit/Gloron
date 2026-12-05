@@ -1,5 +1,6 @@
-import { AtSign, Mail } from "lucide-react";
-import { CONTACT_EMAIL, extraServices, socialLinks } from "../../lib/site";
+import { AtSign, Mail, MessageCircle } from "lucide-react";
+import CopyEmail from "../copy-email";
+import { CONTACT_EMAIL, extraServices, socialLinks, WHATSAPP_DISPLAY, WHATSAPP_URL } from "../../lib/site";
 
 export default function ContactContent({
   consultation = false,
@@ -15,9 +16,12 @@ export default function ContactContent({
           <h1 id="hero-heading">
             {consultation ? "Request a free consultation" : "Talk to Gloron"}
           </h1>
-          <div className="hero-action">
+          <div className="hero-action row-actions">
             <a className="button" href="#request">
               Go to the form
+            </a>
+            <a className="secondary" href="/plan">
+              Not sure what to write?
             </a>
           </div>
         </div>
@@ -230,6 +234,18 @@ export default function ContactContent({
               </dt>
               <dd>
                 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                <CopyEmail />
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <MessageCircle aria-hidden="true" size={18} />
+                WhatsApp
+              </dt>
+              <dd>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  {WHATSAPP_DISPLAY}
+                </a>
               </dd>
             </div>
             {socialLinks.map(([label, href]) => (

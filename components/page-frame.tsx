@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import SiteInteractions from "./site-interactions";
-import { CONTACT_EMAIL, socialLinks } from "../lib/site";
+import CopyEmail from "./copy-email";
+import { CONTACT_EMAIL, socialLinks, WHATSAPP_DISPLAY, WHATSAPP_URL } from "../lib/site";
 
 const columns = [
   [
@@ -18,6 +19,7 @@ const columns = [
     [
       ["/contact#request", "Project inquiry"],
       ["/consultation#request", "Free consultation"],
+      ["/plan", "Project planner"],
     ],
   ],
   [
@@ -54,6 +56,11 @@ export default function PageFrame({
                 <Mail aria-hidden="true" size={18} />
                 {CONTACT_EMAIL}
               </a>
+              <CopyEmail />
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <MessageCircle aria-hidden="true" size={18} />
+                {WHATSAPP_DISPLAY}
+              </a>
               <span>
                 <MapPin aria-hidden="true" size={18} />
                 Islamabad, Pakistan
@@ -71,7 +78,7 @@ export default function PageFrame({
             ))}
           </div>
           <a className="footer-wordmark" href="/" aria-label="Gloron home">
-            <img src="/art/gloron-reverse.svg" width="329" height="110" alt="" />
+            <img src="/brand/gloron-logo-white.svg" width="523" height="97" alt="" />
           </a>
           <div className="footer-base">
             <span>© {new Date().getFullYear()} Gloron</span>

@@ -21,7 +21,7 @@ export default function FaqPage() {
             {faqs
               .filter((faq) => faq.category === category)
               .map((faq) => (
-                <details key={faq.id}>
+                <details key={faq.id} id={faq.id}>
                   <summary>{faq.question}</summary>
                   <p>{faq.answer}</p>
                 </details>

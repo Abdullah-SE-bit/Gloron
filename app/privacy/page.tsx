@@ -39,7 +39,8 @@ export default function PrivacyPage() {
             Some project pages embed videos hosted on Google Drive, and Google
             may receive technical information from your browser when they load.
             Project demos and social links take you to other websites that we do
-            not control.
+            not control. The WhatsApp links open WhatsApp, where your number and
+            messages are handled under WhatsApp’s own terms and privacy policy.
           </p>,
         ],
         [

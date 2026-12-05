@@ -48,9 +48,9 @@ export default function AboutContent({
               </span>
               <img
                 className="about-name-wordmark"
-                src="/art/gloron-reverse.svg"
-                width="329"
-                height="110"
+                src="/brand/gloron-logo-white.svg"
+                width="523"
+                height="97"
                 alt=""
               />
             </div>

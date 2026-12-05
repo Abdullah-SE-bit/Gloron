@@ -5,42 +5,34 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Scroll choreography for the home page. Without it (reduced motion, small
-// screens, no JavaScript) the gallery is a swipeable row and the steps a list.
+// screens, no JavaScript) the cards lie already fanned and the steps are a list.
 export default function HomeMotion() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
 
-    media.add("(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
-      const pin = document.querySelector<HTMLElement>(".gallery-pin");
-      const track = pin?.querySelector<HTMLElement>(".gallery-track");
-      if (!pin || !track) return;
-      pin.classList.add("is-pinned");
-      const distance = () => track.scrollWidth - track.parentElement!.clientWidth;
-      const tween = gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: pin,
-          pin: true,
-          scrub: 0.6,
-          end: () => "+=" + distance(),
-          invalidateOnRefresh: true,
-        },
-      });
-      // Keyboard users: bring a focused card into view by scrolling to it.
-      const reveal = (event: FocusEvent) => {
-        const card = (event.target as HTMLElement).closest<HTMLElement>(".gallery-item");
-        const trigger = tween.scrollTrigger;
-        if (!card || !trigger || !(event.target as HTMLElement).matches(":focus-visible")) return;
-        const progress = Math.min(1, card.offsetLeft / Math.max(1, distance()));
-        window.scrollTo({ top: trigger.start + progress * (trigger.end - trigger.start) });
-      };
-      track.addEventListener("focusin", reveal);
-      return () => {
-        track.removeEventListener("focusin", reveal);
-        pin.classList.remove("is-pinned");
-      };
+    media.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
+      const hand = document.querySelector<HTMLElement>(".hand");
+      if (!hand) return;
+      const cards = gsap.utils.toArray<HTMLElement>(".hand > li");
+      const faces = gsap.utils.toArray<HTMLElement>(".card-face");
+      const backs = gsap.utils.toArray<HTMLElement>(".card-back");
+      const middle = (cards.length - 1) / 2;
+      gsap.set(backs, { visibility: "visible", transformPerspective: 900 });
+      gsap.set(faces, { rotationY: -90, transformPerspective: 900 });
+      gsap
+        .timeline({ scrollTrigger: { trigger: hand, start: "top 70%", toggleActions: "play none none reverse" } })
+        // From one face-down deck in the middle out to each place in the fan.
+        .from(cards, {
+          x: (_, card: HTMLElement) => hand.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2),
+          y: 90,
+          rotation: (index) => (middle - index) * 5,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.12,
+        })
+        .to(backs, { rotationY: 90, duration: 0.22, ease: "power1.in", stagger: 0.1 }, "-=0.25")
+        .to(faces, { rotationY: 0, duration: 0.35, ease: "power2.out", stagger: 0.1 }, "<0.22");
     });
 
     media.add("(prefers-reduced-motion: no-preference)", () => {

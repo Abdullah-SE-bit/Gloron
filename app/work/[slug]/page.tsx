@@ -34,6 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   const index = projects.findIndex((p) => p.slug === slug);
   if (index < 0) notFound();
   const project = projects[index];
+  const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const video = embedUrl(project.videoUrl);
 
@@ -114,6 +115,9 @@ export default async function ProjectPage({ params }: Props) {
       <section className="shell section row-actions">
         <a className="button" href="/contact#request">
           Discuss your project
+        </a>
+        <a className="secondary" href={`/work/${previous.slug}`}>
+          Previous: {previous.title}
         </a>
         <a className="secondary" href={`/work/${next.slug}`}>
           Next: {next.title}
