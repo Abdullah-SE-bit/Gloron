@@ -175,6 +175,11 @@ button { cursor: pointer; }
 .project-media img, .project-media iframe { width: 100%; height: auto; border-radius: var(--radius-large); border: 1px solid var(--color-rule); }
 .project-media img { max-height: 80svh; object-fit: contain; background: var(--color-ground-raised); }
 .project-media iframe { aspect-ratio: 16 / 9; }
+.video-poster { display: none; }
+@media (max-width: 700px) {
+  .video-poster { display: grid; justify-items: center; gap: var(--space-4); width: 100%; text-decoration: none; }
+  .video-poster ~ * { display: none; }
+}
 .split ul { padding-left: var(--space-5); }
 .split li { margin-bottom: var(--space-2); }
 .split li::marker { color: var(--color-signal); }
@@ -253,7 +258,16 @@ button { cursor: pointer; }
 .about-founder-social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-rule-strong); border-radius: 50%; color: var(--color-text); }
 .about-founder-social a:hover { border-color: var(--color-signal); color: var(--color-signal); }
 .about-founder-social svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
-@media (max-width: 800px) { .about-founder-list { grid-template-columns: minmax(0, 24rem); } }
+@media (max-width: 800px) {
+  .about-hero-founders { align-self: stretch; }
+  .about-founder-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .about-founder { flex-direction: row; }
+  .about-portrait { flex: 0 0 min(38%, 11rem); aspect-ratio: auto; min-height: 12rem; }
+  .about-portrait > img { position: absolute; inset: 0; }
+  .about-portrait::after { inset: 0 0 0 72%; background: linear-gradient(90deg, transparent, var(--color-ground-raised)); }
+  .about-founder-details { min-width: 0; padding: var(--space-4) var(--space-3); gap: var(--space-1); font-size: var(--size-small); }
+  .about-founder h3 { font-size: 1.05rem; line-height: 1.3; }
+}
 
 /* Forms */
 .contact-section { padding-block: var(--space-7) var(--space-section); }
@@ -375,8 +389,8 @@ details:not(.mobile-menu) p { padding-bottom: var(--space-4); color: var(--color
   .section { padding-block: var(--space-7); }
 
   .project-card > p:not(.project-meta) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)) var(--space-5); padding: var(--space-1) var(--gutter); }
-  .filters button { flex: none; }
+  .filters { margin-bottom: var(--space-5); }
+  .filters button { padding-inline: var(--space-3); }
 
   .contact-section > div:last-child { padding: var(--space-4); }
   .intake-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -394,7 +408,23 @@ details:not(.mobile-menu) p { padding-bottom: var(--space-4); color: var(--color
   .site-header[data-scrolled] { background: var(--color-ground); }
 
   .footer { padding-top: var(--space-7); }
-  .footer-base { padding-bottom: 0; }
+  .footer-base { padding-bottom: 0; gap: var(--space-3) var(--space-4); }
+  .footer-base span { flex-basis: 100%; }
+}
+
+/* Small text links get a finger-sized hit area; the margin cancels the padding. */
+@media (pointer: coarse) {
+  .capabilities h3 a, .contact-channels a, .contact-section form p a { display: inline-block; padding-block: 0.7rem; margin-block: -0.7rem; }
+}
+.footer-base a { justify-content: center; min-width: 2.75rem; }
+
+/* Netlify's badge is pinned to the bottom corner. Keep it visible,
+   but clear of the WhatsApp button and the phone bar. */
+body:has(#nl-badge-frame) .page-tools { bottom: 4.5rem; }
+@media (max-width: 700px) {
+  #nl-badge-frame { bottom: calc(var(--bar) - 0.5rem) !important; }
+  body:has(#nl-badge-frame) { padding-bottom: calc(var(--bar) + 3.5rem); }
+  body:has(#nl-badge-frame) .planner-bar { bottom: calc(var(--bar) + 3.75rem); }
 }
 
 /* Selected work: a dealt hand of glass cards. */
@@ -430,7 +460,7 @@ details:not(.mobile-menu) p { padding-bottom: var(--space-4); color: var(--color
   .hand > li { margin: 0; position: sticky; top: calc(var(--header) + var(--space-3) + var(--i) * 0.8rem); }
   .hand::after { content: ""; height: 6vh; }
   .playing-card { rotate: calc(var(--off) * 1.6deg); translate: none; }
-  .card-face { background: color-mix(in srgb, var(--color-ground-raised) 92%, transparent); }
+  .card-face { background: var(--color-ground-raised); }
   .card-image { opacity: 0.95; }
 }
 

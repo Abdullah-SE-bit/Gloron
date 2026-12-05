@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Play } from "lucide-react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import PageFrame from "../../../components/page-frame";
@@ -63,6 +63,15 @@ export default async function ProjectPage({ params }: Props) {
       <div className="shell section project-media">
         {video ? (
           <>
+            {project.image && (
+              <a className="video-poster" href={project.videoUrl} target="_blank" rel="noopener noreferrer">
+                <Image src={project.image} width={1280} height={800} sizes="90vw" alt={project.imageAlt ?? ""} />
+                <span className="button">
+                  <Play aria-hidden="true" size={18} />
+                  Watch the demo video
+                </span>
+              </a>
+            )}
             <iframe
               src={video}
               title={`${project.title} demo video`}
