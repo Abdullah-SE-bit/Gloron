@@ -7,7 +7,7 @@ export default function ContactContent({
   const submitLabel = consultation ? "Request a consultation" : "Send inquiry";
   return (
     <>
-      <section className="shell hero task-hero" aria-labelledby="hero-heading">
+      <section className="shell hero" aria-labelledby="hero-heading">
         <div className="hero-copy">
           <h1 id="hero-heading">
             {consultation ? "Request a free consultation" : "Talk to Gloron"}

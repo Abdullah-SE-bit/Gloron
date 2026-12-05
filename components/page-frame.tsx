@@ -9,7 +9,18 @@ const navigation = [
   ["/contact", "Contact"],
 ] as const;
 
-function Navigation({ id, active }: { id: string; active?: string }) {
+function ProjectLink() {
+  return (
+    <a className="button site-project-link" href="/contact#request">
+      Start a project
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M4 12 12 4m-6 0h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    </a>
+  );
+}
+
+function Navigation({ id, active, mobile }: { id: string; active?: string; mobile?: boolean }) {
   return (
     <nav id={id} aria-label="Website">
       {navigation.map(([href, label]) => (
@@ -21,6 +32,7 @@ function Navigation({ id, active }: { id: string; active?: string }) {
           {label}
         </a>
       ))}
+      {mobile && <ProjectLink />}
     </nav>
   );
 }
@@ -39,11 +51,12 @@ export default function PageFrame({
       <a href="#main" className="skip">
         Skip to content
       </a>
-      <header className="shell header">
+      <header className="shell header site-header">
         <a href="/" aria-label="Gloron home">
-          <img className="logo" src="/art/gloron-reverse.svg" alt="Gloron" />
+          <span className="site-wordmark" aria-hidden="true" />
         </a>
         <Navigation id="desktop-navigation" active={active} />
+        <ProjectLink />
         <details className="mobile-menu" id="toggle">
           <summary>
             Menu{" "}
@@ -63,7 +76,7 @@ export default function PageFrame({
               />
             </svg>
           </summary>
-          <Navigation id="navigation" active={active} />
+          <Navigation id="navigation" active={active} mobile />
         </details>
       </header>
       <main id="main" tabIndex={-1}>
