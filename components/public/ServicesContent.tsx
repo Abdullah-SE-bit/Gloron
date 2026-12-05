@@ -1,4 +1,5 @@
 import type { PreviewRevision } from "../../lib/preview-revision";
+import { extraServices, techGroups } from "../../lib/site";
 
 export default function ServicesContent({
   revision,
@@ -8,14 +9,8 @@ export default function ServicesContent({
       <section className="shell hero" aria-labelledby="hero-heading">
         <div className="hero-copy">
           <h1 id="hero-heading">Software engineering and AI automation</h1>
+          <p className="lead">Pick the capability you need, or tell us the problem and we will help you choose.</p>
         </div>
-        <img
-          src="/art/services-art.svg"
-          width="620"
-          height="480"
-          alt=""
-          fetchPriority="high"
-        />
       </section>
       <div className="shell service-catalogue">
         <section
@@ -394,7 +389,42 @@ export default function ServicesContent({
             </article>
           </div>
         </section>
+        {extraServices.map((family) => (
+          <section
+            key={family.id}
+            className="service-family service-software"
+            aria-labelledby={`service-${family.id}-heading`}
+          >
+            <h2 id={`service-${family.id}-heading`} tabIndex={-1}>
+              {family.heading}
+            </h2>
+            <div className="service-grid">
+              {family.items.map((item) => (
+                <article key={item.title} className="service-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <ul>
+                    {item.deliverables.map((deliverable) => (
+                      <li key={deliverable}>{deliverable}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
+      <section className="shell section stack" aria-labelledby="stack-heading">
+        <h2 id="stack-heading">Technology we work with</h2>
+        <dl className="tech-groups">
+          {techGroups.map((group) => (
+            <div key={group.label}>
+              <dt>{group.label}</dt>
+              <dd>{group.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       <section className="shell section stack" aria-labelledby="scope-heading">
         <h2 id="scope-heading">Discuss your scope</h2>
         <p>

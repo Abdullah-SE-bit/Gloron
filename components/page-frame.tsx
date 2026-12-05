@@ -1,42 +1,36 @@
 import type { ReactNode } from "react";
+import { Mail, MapPin } from "lucide-react";
 import SiteInteractions from "./site-interactions";
+import { CONTACT_EMAIL, socialLinks } from "../lib/site";
 
-const navigation = [
-  ["/", "Home"],
-  ["/services", "Services"],
-  ["/work", "Our work"],
-  ["/about", "About"],
-  ["/contact", "Contact"],
+const columns = [
+  [
+    "Explore",
+    [
+      ["/services", "Services"],
+      ["/work", "Our work"],
+      ["/about", "About"],
+      ["/faq", "FAQ"],
+    ],
+  ],
+  [
+    "Talk to us",
+    [
+      ["/contact#request", "Project inquiry"],
+      ["/consultation#request", "Free consultation"],
+    ],
+  ],
+  [
+    "Legal",
+    [
+      ["/privacy", "Privacy"],
+      ["/terms", "Terms"],
+      ["/cookies", "Cookies & storage"],
+    ],
+  ],
 ] as const;
 
-function ProjectLink() {
-  return (
-    <a className="button site-project-link" href="/contact#request">
-      Start a project
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-        <path d="M4 12 12 4m-6 0h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    </a>
-  );
-}
-
-function Navigation({ id, active, mobile }: { id: string; active?: string; mobile?: boolean }) {
-  return (
-    <nav id={id} aria-label="Website">
-      {navigation.map(([href, label]) => (
-        <a
-          key={href}
-          href={href}
-          aria-current={active === href ? "page" : undefined}
-        >
-          {label}
-        </a>
-      ))}
-      {mobile && <ProjectLink />}
-    </nav>
-  );
-}
-
+// The header and 3D scene live in the root layout so they persist between pages.
 export default function PageFrame({
   children,
   active,
@@ -48,51 +42,46 @@ export default function PageFrame({
 }) {
   return (
     <>
-      <a href="#main" className="skip">
-        Skip to content
-      </a>
-      <header className="shell header site-header">
-        <a href="/" aria-label="Gloron home">
-          <span className="site-wordmark" aria-hidden="true" />
-        </a>
-        <Navigation id="desktop-navigation" active={active} />
-        <ProjectLink />
-        <details className="mobile-menu" id="toggle">
-          <summary>
-            Menu{" "}
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M2 4h14M2 9h14M2 14h14"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            </svg>
-          </summary>
-          <Navigation id="navigation" active={active} mobile />
-        </details>
-      </header>
       <main id="main" tabIndex={-1}>
         {children}
       </main>
-      <footer className="shell footer">
-        <a className="footer-brand" href="/" aria-label="Gloron home">
-          <img className="logo" src="/art/gloron-reverse.svg" alt="Gloron" />
-        </a>
-        <a
-          className="footer-nav-link"
-          href="/privacy"
-          aria-current={active === "/privacy" ? "page" : undefined}
-        >
-          Privacy
-        </a>
+      <footer className="footer">
+        <div className="wrap">
+          <div className="footer-grid">
+            <div className="footer-about">
+              <p>Founder-led software and AI engineering.</p>
+              <a href={`mailto:${CONTACT_EMAIL}`}>
+                <Mail aria-hidden="true" size={18} />
+                {CONTACT_EMAIL}
+              </a>
+              <span>
+                <MapPin aria-hidden="true" size={18} />
+                Islamabad, Pakistan
+              </span>
+            </div>
+            {columns.map(([title, links]) => (
+              <nav key={title} aria-label={title}>
+                <h2>{title}</h2>
+                {links.map(([href, label]) => (
+                  <a key={href} href={href} aria-current={active === href ? "page" : undefined}>
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            ))}
+          </div>
+          <a className="footer-wordmark" href="/" aria-label="Gloron home">
+            <img src="/art/gloron-reverse.svg" width="329" height="110" alt="" />
+          </a>
+          <div className="footer-base">
+            <span>© {new Date().getFullYear()} Gloron</span>
+            {socialLinks.map(([label, href]) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
       </footer>
       <SiteInteractions studio={studio} />
     </>

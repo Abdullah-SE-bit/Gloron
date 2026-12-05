@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageFrame from "../../components/page-frame";
 import AboutContent from "../../components/public/AboutContent";
-import "../../design/prototypes/about.css";
 
 const title = "About Gloron | Software Engineering & AI in Islamabad";
 const description =

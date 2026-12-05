@@ -1,4 +1,12 @@
-type FieldName = "name" | "email" | "country" | "service";
+import { CONTACT_EMAIL, FORM_ENDPOINT } from "./site";
+
+type FieldName =
+  | "name"
+  | "email"
+  | "country"
+  | "service"
+  | "phone"
+  | "message";
 type Mode = "inquiry" | "consultation";
 type Draft = {
   values: Partial<Record<FieldName, string>>;
@@ -8,12 +16,16 @@ type Draft = {
 export function enhanceContact(form: HTMLFormElement) {
   const controller = new AbortController();
   const signal = controller.signal;
-  const localPreview =
-    location.protocol === "file:" ||
-    ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   const params = new URLSearchParams(location.search);
-  const key = "gloron-contact-preview";
-  const fields: FieldName[] = ["name", "email", "country", "service"];
+  const key = "gloron-contact-draft";
+  const fields: FieldName[] = [
+    "name",
+    "email",
+    "country",
+    "service",
+    "phone",
+    "message",
+  ];
   const getField = (id: FieldName) =>
     form.elements.namedItem(id) as HTMLInputElement | HTMLSelectElement;
   const emptyDraft = (): Draft => ({ values: {}, views: {} });
@@ -39,12 +51,6 @@ export function enhanceContact(form: HTMLFormElement) {
     }
   };
 
-  if (!localPreview) {
-    document.getElementById("intake-unavailable")!.textContent =
-      "A live contact channel is pending verification.";
-    return;
-  }
-
   const mode: Mode =
     form.dataset.mode === "consultation" ? "consultation" : "inquiry";
   const label = form.dataset.submitLabel || "Send inquiry";
@@ -53,8 +59,6 @@ export function enhanceContact(form: HTMLFormElement) {
     form.querySelector<HTMLButtonElement>("[data-clear-draft]")!;
   const status = document.getElementById("form-status")!;
   const summary = document.getElementById("error-summary")!;
-  const simulation = document.querySelector<HTMLDetailsElement>(".simulation")!;
-  const simulate = document.getElementById("simulate")!;
   const privacy = form.querySelector<HTMLAnchorElement>('a[href*="privacy"]')!;
   const modeLinks = [
     ...document.querySelectorAll<HTMLAnchorElement>(".intake-modes a"),
@@ -64,8 +68,10 @@ export function enhanceContact(form: HTMLFormElement) {
     email: "Enter a valid email address.",
     country: "Enter your country.",
     service: "Choose a service or select Help me choose.",
+    phone: "Enter a valid phone number or leave it empty.",
+    message: "Enter a message of at least 10 characters.",
   };
-  let pending: ReturnType<typeof setTimeout> | undefined;
+  let pending: AbortController | undefined;
   let submitted = false;
 
   privacy.id = "intake-privacy";
@@ -77,7 +83,6 @@ export function enhanceContact(form: HTMLFormElement) {
       link.href = destination.href;
     }
   });
-  simulation.hidden = false;
   form.querySelector("fieldset")!.disabled = false;
   button.disabled = false;
   document.getElementById("intake-unavailable")!.hidden = true;
@@ -123,10 +128,14 @@ export function enhanceContact(form: HTMLFormElement) {
 
   function validate(id: FieldName) {
     const field = getField(id);
+    const value = field.value.trim();
     const invalid =
-      !field.value.trim() ||
-      !field.validity.valid ||
-      (id === "country" && !/\p{L}/u.test(field.value));
+      id === "phone"
+        ? value !== "" && !/^\+?[\d\s().-]{7,}$/.test(value)
+        : !value ||
+          !field.validity.valid ||
+          (id === "country" && !/\p{L}/u.test(value)) ||
+          (id === "message" && value.length < 10);
     if (invalid) field.setAttribute("aria-invalid", "true");
     else field.removeAttribute("aria-invalid");
     document.getElementById(id + "-error")!.textContent = invalid
@@ -216,17 +225,70 @@ export function enhanceContact(form: HTMLFormElement) {
     { signal },
   );
 
-  simulate.addEventListener(
-    "click",
-    () => {
-      const armed = simulate.getAttribute("aria-pressed") !== "true";
-      simulate.setAttribute("aria-pressed", String(armed));
-      simulate.textContent = armed
-        ? "Next send will fail"
-        : "Simulate next send failing";
-    },
-    { signal },
-  );
+  async function send() {
+    const data = new FormData(form);
+    const value = (id: string) => String(data.get(id) ?? "").trim();
+    const request = new AbortController();
+    pending = request;
+    const timeout = setTimeout(() => request.abort(), 20000);
+    button.setAttribute("aria-disabled", "true");
+    button.textContent = "Sending…";
+    setStatus("Sending your request.");
+    let sent = false;
+    try {
+      // A filled honeypot is a bot: report success without sending.
+      if (value("_honey")) sent = true;
+      else {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `New ${mode} from ${value("name")}`,
+            _template: "table",
+            _captcha: "false",
+            _replyto: value("email"),
+            Name: value("name"),
+            Email: value("email"),
+            Country: value("country"),
+            Service: value("service"),
+            Phone: value("phone") || "Not provided",
+            Message: value("message"),
+          }),
+          signal: request.signal,
+        });
+        const result = await response.json();
+        sent = response.ok && String(result.success) === "true";
+      }
+    } catch {
+      sent = false;
+    }
+    clearTimeout(timeout);
+    if (signal.aborted) return;
+    pending = undefined;
+    button.removeAttribute("aria-disabled");
+
+    if (!sent) {
+      button.textContent = "Try again";
+      setStatus(
+        `Your request could not be sent. Your entries are still here. Try again or email ${CONTACT_EMAIL}.`,
+        "retry",
+      );
+      button.focus({ preventScroll: true });
+      return;
+    }
+
+    button.textContent = label;
+    form.reset();
+    clear();
+    submitted = true;
+    clearButton.hidden = true;
+    resetValidation();
+    setStatus("Thank you. Your request has been sent.", "success");
+    status.focus();
+  }
 
   form.addEventListener(
     "submit",
@@ -240,36 +302,8 @@ export function enhanceContact(form: HTMLFormElement) {
         summary.focus();
         return;
       }
-
       button.focus({ preventScroll: true });
-      button.setAttribute("aria-disabled", "true");
-      button.textContent = "Sending preview…";
-      setStatus("Sending your sample request.");
-      const willFail = simulate.getAttribute("aria-pressed") === "true";
-      pending = setTimeout(() => {
-        pending = undefined;
-        button.removeAttribute("aria-disabled");
-        if (willFail) {
-          if (simulate.getAttribute("aria-pressed") === "true")
-            simulate.click();
-          button.textContent = "Try again";
-          setStatus(
-            "Simulated send failure. Your entries are still here. Try again.",
-            "retry",
-          );
-          button.focus({ preventScroll: true });
-          return;
-        }
-
-        button.textContent = label;
-        form.reset();
-        clear();
-        submitted = true;
-        clearButton.hidden = true;
-        resetValidation();
-        setStatus("Preview complete. No request or email was sent.", "success");
-        status.focus();
-      }, 450);
+      void send();
     },
     { signal },
   );
@@ -279,7 +313,7 @@ export function enhanceContact(form: HTMLFormElement) {
     () => {
       if (!submitted) syncDraft();
       if (pending) {
-        clearTimeout(pending);
+        pending.abort();
         pending = undefined;
         button.removeAttribute("aria-disabled");
         button.textContent = label;
@@ -318,6 +352,6 @@ export function enhanceContact(form: HTMLFormElement) {
   restorePage();
   return () => {
     controller.abort();
-    clearTimeout(pending);
+    pending?.abort();
   };
 }

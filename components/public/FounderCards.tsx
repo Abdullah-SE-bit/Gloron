@@ -49,15 +49,24 @@ const socialPlatforms = [
   { key: "github", label: "GitHub" },
 ] as const;
 
-export default function FounderCards() {
+export default function FounderCards({
+  title = "Meet our founders",
+  intro,
+  more,
+}: {
+  title?: string;
+  intro?: string;
+  more?: { href: string; label: string };
+} = {}) {
   return (
     <section
       className="shell section about-leadership"
       aria-labelledby="about-founders-heading"
     >
       <h2 id="about-founders-heading" tabIndex={-1}>
-        Meet our founders
+        {title}
       </h2>
+      {intro && <p className="about-muted">{intro}</p>}
       <ul className="about-founder-list about-founder-list--cards" role="list">
         {founders.map((founder) => (
           <li
@@ -105,6 +114,11 @@ export default function FounderCards() {
           </li>
         ))}
       </ul>
+      {more && (
+        <a className="secondary" href={more.href}>
+          {more.label}
+        </a>
+      )}
     </section>
   );
 }
