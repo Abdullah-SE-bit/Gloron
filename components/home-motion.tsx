@@ -27,12 +27,12 @@ export default function HomeMotion() {
           x: (_, card: HTMLElement) => hand.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2),
           y: 90,
           rotation: (index) => (middle - index) * 5,
-          duration: 0.8,
+          duration: 0.45,
           ease: "power3.out",
-          stagger: 0.12,
+          stagger: 0.06,
         })
-        .to(backs, { rotationY: 90, duration: 0.22, ease: "power1.in", stagger: 0.1 }, "-=0.25")
-        .to(faces, { rotationY: 0, duration: 0.35, ease: "power2.out", stagger: 0.1 }, "<0.22");
+        .to(backs, { rotationY: 90, duration: 0.12, ease: "power1.in", stagger: 0.05 }, "-=0.15")
+        .to(faces, { rotationY: 0, duration: 0.2, ease: "power2.out", stagger: 0.05 }, "<0.12");
     });
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
