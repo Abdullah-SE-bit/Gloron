@@ -54,8 +54,8 @@ button { cursor: pointer; }
 .site-header[data-scrolled] { background: color-mix(in srgb, var(--color-ground) 92%, transparent); border-color: var(--color-rule); backdrop-filter: blur(14px); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .brand { display: flex; align-items: center; min-height: 2.75rem; color: var(--color-text); }
-.brand:hover { color: var(--color-signal); }
-.wordmark { display: block; width: 7rem; aspect-ratio: 329 / 110; background: currentColor; mask: url("/art/gloron-reverse.svg") center / contain no-repeat; }
+.brand:hover { opacity: 0.8; }
+.wordmark { display: block; width: 9.5rem; height: auto; }
 .desktop-nav { display: flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-glass); backdrop-filter: blur(10px); }
 .desktop-nav a { position: relative; display: inline-flex; align-items: center; min-height: 2.5rem; padding-inline: var(--space-4); border-radius: var(--radius-pill); color: var(--color-muted); font-size: var(--size-small); text-decoration: none; transition: color 150ms; }
 .desktop-nav a:hover, .desktop-nav a[aria-current="page"] { color: var(--color-text); }

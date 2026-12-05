@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "Gloron is a founder-led software and AI agency in Islamabad building web, mobile, e-commerce, automation and game projects.",
   robots: { index: INDEXABLE, follow: INDEXABLE },
-  icons: { icon: "/art/gloron-tab-study.svg" },
+  icons: { icon: "/brand/gloron-icon.svg", apple: "/brand/gloron-icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#0a1710", colorScheme: "dark" };

@@ -71,7 +71,7 @@ export default function PageFrame({
             ))}
           </div>
           <a className="footer-wordmark" href="/" aria-label="Gloron home">
-            <img src="/art/gloron-reverse.svg" width="329" height="110" alt="" />
+            <img src="/brand/gloron-logo-white.svg" width="523" height="97" alt="" />
           </a>
           <div className="footer-base">
             <span>© {new Date().getFullYear()} Gloron</span>

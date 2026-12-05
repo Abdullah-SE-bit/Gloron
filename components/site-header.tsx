@@ -59,7 +59,7 @@ export default function SiteHeader() {
     <header className="site-header" data-scrolled={scrolled || undefined}>
       <div className="wrap header-row">
         <a className="brand" href="/" aria-label="Gloron home">
-          <span className="wordmark" aria-hidden="true" />
+          <img className="wordmark" src="/brand/gloron-logo-white.svg" width="523" height="97" alt="" />
         </a>
         <nav className="desktop-nav" aria-label="Website">
           {links(false)}
