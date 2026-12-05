@@ -29,6 +29,7 @@ function Field({ still }: { still: boolean }) {
   useEffect(() => {
     onSceneChange(() => invalidate());
     const move = (event: PointerEvent) => {
+      if (document.documentElement.hasAttribute("data-motion-paused")) return;
       pointer.current.x = event.clientX / window.innerWidth - 0.5;
       pointer.current.y = event.clientY / window.innerHeight - 0.5;
     };
@@ -42,13 +43,16 @@ function Field({ still }: { still: boolean }) {
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     const now = current.current;
+    const paused = document.documentElement.hasAttribute("data-motion-paused");
     // Reduced motion: jump straight to the target and freeze time.
     const ease = (from: number, to: number, lambda: number) =>
       still ? to : MathUtils.damp(from, to, lambda, dt);
     now.shape = ease(now.shape, sceneTarget.shape, 2.4);
     now.x = ease(now.x, narrow ? 0 : sceneTarget.x, 2.4);
     now.dim = ease(now.dim, sceneTarget.dim * (narrow ? 0.5 : 1), 3);
-    if (!still) clock.current += dt;
+    // Paused before the particles finished assembling: show them assembled.
+    if (paused) clock.current = Math.max(clock.current, 2.4);
+    else if (!still) clock.current += dt;
 
     const { uniforms, group } = field;
     uniforms.uTime.value = still ? 4 : clock.current;

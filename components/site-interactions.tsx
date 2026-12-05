@@ -44,7 +44,11 @@ export default function SiteInteractions({ studio }: { studio: boolean }) {
       const target = document.getElementById(
         id === "request" ? "request-heading" : id,
       );
-      target?.focus({ preventScroll: true });
+      if (target instanceof HTMLDetailsElement) {
+        target.open = true;
+        target.querySelector("summary")?.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "center" });
+      } else target?.focus({ preventScroll: true });
     }
     window.addEventListener("hashchange", focusSection, { signal });
     if (!document.getElementById("intake")) focusSection();

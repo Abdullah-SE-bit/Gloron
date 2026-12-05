@@ -3,7 +3,7 @@ import type { PreviewRevision } from "../../lib/preview-revision";
 import { projects } from "../../lib/projects";
 import { testimonial } from "../../lib/site";
 import HomeMotion from "../home-motion";
-import ProjectCard from "../project-card";
+import CardHand from "../card-hand";
 import FounderCards from "./FounderCards";
 
 const capabilities = [
@@ -89,23 +89,15 @@ export default function HomeContent({
         </div>
       </section>
 
-      <section className="gallery" aria-labelledby="home-work-heading" data-scene="2,0,0.5">
-        <div className="gallery-pin">
-          <div className="shell gallery-head">
-            <h2 id="home-work-heading">Selected work</h2>
-            <a className="secondary" href="/work">
-              View all projects
-            </a>
-          </div>
-          <div className="gallery-window">
-            <div className="gallery-track">
-              {projects.slice(0, 5).map((project) => (
-                <div key={project.slug} className="gallery-item">
-                  <ProjectCard project={project} />
-                </div>
-              ))}
-            </div>
-          </div>
+      <section className="hand-section" aria-labelledby="home-work-heading" data-scene="2,0,0.5">
+        <div className="shell gallery-head">
+          <h2 id="home-work-heading">Selected work</h2>
+          <a className="secondary" href="/work">
+            View all projects
+          </a>
+        </div>
+        <div className="shell">
+          <CardHand projects={projects.slice(0, 5)} />
         </div>
       </section>
 
@@ -156,6 +148,9 @@ export default function HomeContent({
           </a>
           <a className="secondary" href="/consultation">
             Book a consultation
+          </a>
+          <a className="secondary" href="/plan">
+            Plan your project
           </a>
         </div>
       </section>

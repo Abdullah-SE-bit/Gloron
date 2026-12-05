@@ -42,6 +42,7 @@
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --max: 80rem;
   --header: 5.25rem;
+  --bar: 4.25rem;
 
   --radius: 14px;
   --radius-large: 24px;

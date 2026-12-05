@@ -4,6 +4,9 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { SearchItem } from "../lib/search";
+import SiteSearch from "./site-search";
+import MotionToggle from "./motion-toggle";
 
 const navigation = [
   ["/", "Home"],
@@ -14,7 +17,7 @@ const navigation = [
   ["/contact", "Contact"],
 ] as const;
 
-export default function SiteHeader() {
+export default function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
   const path = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -64,27 +67,31 @@ export default function SiteHeader() {
         <nav className="desktop-nav" aria-label="Website">
           {links(false)}
         </nav>
-        <a className="button header-cta" href="/contact#request">
-          Start a project
-          <ArrowUpRight aria-hidden="true" size={18} />
-        </a>
-        <details className="mobile-menu" ref={menu}>
-          <summary aria-label="Menu">
-            <Menu className="menu-open" aria-hidden="true" />
-            <X className="menu-close" aria-hidden="true" />
-          </summary>
-          <nav
-            aria-label="Website"
-            onClick={(event) => {
-              if ((event.target as Element).closest("a") && menu.current) menu.current.open = false;
-            }}
-          >
-            {links(true)}
-            <a className="button" href="/contact#request">
-              Start a project
-            </a>
-          </nav>
-        </details>
+        <div className="header-actions">
+          <SiteSearch items={searchItems} />
+          <a className="button header-cta" href="/contact#request">
+            Start a project
+            <ArrowUpRight aria-hidden="true" size={18} />
+          </a>
+          <details className="mobile-menu" ref={menu}>
+            <summary aria-label="Menu">
+              <Menu className="menu-open" aria-hidden="true" />
+              <X className="menu-close" aria-hidden="true" />
+            </summary>
+            <nav
+              aria-label="Website"
+              onClick={(event) => {
+                if ((event.target as Element).closest("a") && menu.current) menu.current.open = false;
+              }}
+            >
+              {links(true)}
+              <a className="button" href="/contact#request">
+                Start a project
+              </a>
+              <MotionToggle text />
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   );

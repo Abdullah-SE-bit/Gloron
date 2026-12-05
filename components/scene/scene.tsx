@@ -27,7 +27,7 @@ function routeScene(path: string): SceneTarget {
   if (path === "/services") return { shape: SHAPE.network, x: 0.28, dim: 0.75 };
   if (path === "/work") return { shape: SHAPE.horizon, x: 0, dim: 0.8 };
   if (path.startsWith("/work/")) return { shape: SHAPE.horizon, x: 0, dim: 0.45 };
-  if (path === "/contact" || path === "/consultation")
+  if (path === "/contact" || path === "/consultation" || path === "/plan")
     return { shape: SHAPE.horizon, x: 0, dim: 0.7 };
   if (path === "/faq") return { shape: SHAPE.network, x: 0.24, dim: 0.5 };
   return { shape: SHAPE.globe, x: 0.28, dim: 0.35 };

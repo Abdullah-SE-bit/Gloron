@@ -19,10 +19,19 @@ export default function CookiesPage() {
         [
           "Session storage",
           <p key="storage">
-            While you fill in the contact form, your entries are saved in your
+            While you fill in the contact form, or send a brief to it from the
+            project planner, your entries are saved in your
             browser’s session storage under <code>gloron-contact-draft</code> so
             they survive page changes. They are cleared when you send the form,
             choose Clear draft or close the tab.
+          </p>,
+        ],
+        [
+          "Local storage",
+          <p key="motion">
+            If you pause the background motion, that choice is saved in your
+            browser’s local storage under <code>gloron-motion</code>. Playing
+            the motion again removes it.
           </p>,
         ],
         [

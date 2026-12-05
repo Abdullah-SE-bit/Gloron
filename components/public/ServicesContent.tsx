@@ -10,6 +10,9 @@ export default function ServicesContent({
         <div className="hero-copy">
           <h1 id="hero-heading">Software engineering and AI automation</h1>
           <p className="lead">Pick the capability you need, or tell us the problem and we will help you choose.</p>
+          <a className="button" href="/plan">
+            Plan your project
+          </a>
         </div>
       </section>
       <div className="shell service-catalogue">
