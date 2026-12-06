@@ -8,7 +8,7 @@ const shown = ["sabaq-ai", "shelter-os", "crash-tycoon"];
 
 const promises = [
   [
-    "You work with the founders",
+    "You work with the team",
     "We define the problem with you, agree on a scope and decide where AI can help.",
   ],
   [
@@ -33,7 +33,7 @@ export default function AboutContent({
       <section className="shell hero about-hero" aria-labelledby="about-heading">
         <div className="hero-copy">
           <h1 id="about-heading">
-            {revision?.heading || "Three founders in Islamabad, building software."}
+            {revision?.heading || "A team of three, building software."}
           </h1>
           <p className="about-introduction">
             Gloron builds custom software and AI automation. You work directly
@@ -45,7 +45,7 @@ export default function AboutContent({
         </div>
         <div className="about-hero-founders">
           <h2 id="about-founders-heading" className="sr-only" tabIndex={-1}>
-            Meet our founders
+            Meet the team
           </h2>
           <FounderList hero />
         </div>
@@ -62,8 +62,8 @@ export default function AboutContent({
               "We started Gloron to make well-built custom software more accessible to businesses."}
           </p>
           <p>
-            We want to grow from our base in Pakistan, collaborate
-            internationally and develop software products of our own.
+            We want to collaborate with teams around the world and develop
+            software products of our own.
           </p>
         </div>
         <figure className="about-name">
@@ -128,8 +128,8 @@ export default function AboutContent({
         <div className="stack">
           <h2 id="about-close-heading">Let’s build something together.</h2>
           <p className="about-muted">
-            We work from Islamabad, and remotely with teams in Pakistan and
-            abroad. Tell us what you need and a founder will follow up.
+            We work remotely with teams anywhere. Tell us what you need and
+            one of us will follow up.
           </p>
         </div>
         <div className="row-actions">

@@ -95,7 +95,7 @@ export const faqs: FAQ[] = [
     category: 'Team & Expertise',
     question: 'Who will work on my project?',
     answer:
-      'Gloron is founder-led. You work directly with the founders to define the problem and agree on a scope, with direct communication channels throughout the engagement.',
+      'Gloron is a small team of three. You work directly with us to define the problem and agree on a scope, with direct communication channels throughout the engagement.',
   },
   {
     id: 'faq-14',

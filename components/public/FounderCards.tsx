@@ -100,7 +100,7 @@ export function FounderList({ hero }: { hero?: boolean }) {
 }
 
 export default function FounderCards({
-  title = "Meet our founders",
+  title = "Meet the team",
   intro,
   more,
 }: {

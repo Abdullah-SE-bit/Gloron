@@ -1,5 +1,5 @@
 // Contact details carried over from the AST website. Change them here only.
-export const CONTACT_EMAIL = "team@astsolutions.dev";
+export const CONTACT_EMAIL = "team@gloron.tech";
 export const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 export const WHATSAPP_DISPLAY = "+92 314 4807068";
@@ -10,7 +10,7 @@ export const WHATSAPP_URL = whatsappLink("Hi Gloron, I'd like to talk about a pr
 
 export const socialLinks = [
   ["LinkedIn", "https://www.linkedin.com/company/ai-software-technology-solutions"],
-  ["Instagram", "https://instagram.com/ast.dev"],
+  ["Instagram", "https://instagram.com/gloron.tech"],
   ["X", "https://x.com/ASTshcc"],
 ] as const;
 

@@ -433,7 +433,7 @@ export default function ServicesContent({
       <section className="shell section stack" aria-labelledby="scope-heading">
         <h2 id="scope-heading">Discuss your scope</h2>
         <p>
-          Bring the problem you want to solve. A founder will discuss your
+          Bring the problem you want to solve. One of us will discuss your
           workflow, priorities and possible next steps.
         </p>
         <div className="row-actions">

@@ -54,7 +54,7 @@ export default function HomeContent({
               </span>
             ))}
           </h1>
-          <p className="lead">Founder-led engineering from Islamabad, for teams anywhere.</p>
+          <p className="lead">Software and AI engineering for teams anywhere.</p>
           <div className="row-actions">
             <a className="button" href="/consultation">
               Request a free consultation
@@ -134,14 +134,14 @@ export default function HomeContent({
       <div data-scene="0,0.3,0.4">
         <FounderCards
           title="The people behind Gloron"
-          intro="Gloron is a founder-led technology agency based in Islamabad, Pakistan."
-          more={{ href: "/about#about-founders-heading", label: "Meet the founders" }}
+          intro="Three of us, each with a different role: business, engineering and delivery."
+          more={{ href: "/about#about-founders-heading", label: "Meet the team" }}
         />
       </div>
 
       <section className="shell closing" aria-labelledby="home-close-heading" data-scene="2,0,1">
         <h2 id="home-close-heading">Let’s build something together.</h2>
-        <p>Tell us what you need. A founder will follow up.</p>
+        <p>Tell us what you need. One of us will follow up.</p>
         <div className="row-actions">
           <a className="button" href="/contact#request">
             Start a project

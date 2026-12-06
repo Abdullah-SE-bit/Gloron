@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import SiteInteractions from "./site-interactions";
 import CopyEmail from "./copy-email";
 import { CONTACT_EMAIL, socialLinks, WHATSAPP_DISPLAY, WHATSAPP_URL } from "../lib/site";
@@ -51,7 +51,7 @@ export default function PageFrame({
         <div className="wrap">
           <div className="footer-grid">
             <div className="footer-about">
-              <p>Founder-led software and AI engineering.</p>
+              <p>Software and AI engineering.</p>
               <a href={`mailto:${CONTACT_EMAIL}`}>
                 <Mail aria-hidden="true" size={18} />
                 {CONTACT_EMAIL}
@@ -61,10 +61,6 @@ export default function PageFrame({
                 <MessageCircle aria-hidden="true" size={18} />
                 {WHATSAPP_DISPLAY}
               </a>
-              <span>
-                <MapPin aria-hidden="true" size={18} />
-                Islamabad, Pakistan
-              </span>
             </div>
             {columns.map(([title, links]) => (
               <nav key={title} aria-label={title}>
