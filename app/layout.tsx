@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Gloron",
   },
   description:
-    "Gloron is a founder-led software and AI agency in Islamabad building web, mobile, e-commerce, automation and game projects.",
+    "Gloron is a software and AI agency building web, mobile, e-commerce, automation and game projects.",
   robots: { index: INDEXABLE, follow: INDEXABLE },
   icons: { icon: "/brand/gloron-icon.svg", apple: "/brand/gloron-icon.png" },
   openGraph: { siteName: "Gloron", type: "website" },
@@ -66,7 +66,6 @@ const organization = {
   name: "Gloron",
   url: SITE_ORIGIN,
   logo: new URL("/brand/gloron-icon.png", SITE_ORIGIN).href,
-  address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
 };
 
 export const viewport: Viewport = { themeColor: "#0a1710", colorScheme: "dark" };

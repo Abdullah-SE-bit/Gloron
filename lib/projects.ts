@@ -121,7 +121,6 @@ export const projects: Project[] = [
     demoUrl: 'https://studify-six.vercel.app/login',
     image: '/projects/studify-cover.jpg',
     imageAlt: 'A cozy study desk at sunset, the visual used on the Studify sign-in screen',
-    videoUrl: 'https://drive.google.com/file/d/1n-E1djSJhWoz2xooLSq8vdMTPi1vxmqy/view?usp=drive_link',
   },
   {
     slug: 'cat-connect',

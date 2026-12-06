@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import PageFrame from "../../components/page-frame";
 import AboutContent from "../../components/public/AboutContent";
 
-const title = "About Gloron | Software Engineering & AI in Islamabad";
+const title = "About Gloron | Software Engineering & AI";
 const description =
-  "Meet the founders of Gloron, an Islamabad-based software and AI agency, and learn how we scope, build and support custom solutions.";
+  "Meet the three-person team behind Gloron, a software and AI agency, and learn how we scope, build and support custom solutions.";
 const image = {
   url: "/art/about-share.png",
   width: 1200,
   height: 630,
-  alt: "Gloron. Software engineering and AI. Meet the founders and see how we work.",
+  alt: "Gloron. Software engineering and AI. Meet the team and see how we work.",
 };
 export const metadata: Metadata = {
   title: { absolute: title },

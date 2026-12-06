@@ -37,7 +37,7 @@ export default function ContactContent({
           </h2>
           <p>
             {consultation
-              ? "A founder reviews your request and follows up to arrange a time."
+              ? "One of us reviews your request and follows up to arrange a time."
               : "We discuss your scope before preparing a private quotation."}
           </p>
         </div>
