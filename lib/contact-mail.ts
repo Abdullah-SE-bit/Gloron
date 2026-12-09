@@ -37,20 +37,41 @@ export function readSubmission(input: unknown): Submission | null {
   return submission;
 }
 
+const TITLES = { inquiry: "New project inquiry", consultation: "New consultation request" } as const;
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 export function buildMail(submission: Submission, to: string) {
   const { mode, name, email, country, service, phone, message } = submission;
+  const rows: [string, string][] = [
+    ["Name", name],
+    ["Email", email],
+    ["Country", country || "Not provided"],
+    // The form sends the code "help" for its "Not sure yet" option.
+    ["Service", service === "help" ? "Not sure yet. Help me choose" : service || "Not provided"],
+    ["Phone", phone || "Not provided"],
+  ];
+  const title = TITLES[mode];
+  const cell = "padding:8px 0;border-bottom:1px solid #e4e8e5";
   return {
     to,
     replyTo: `${name.replace(/[<>",]/g, "")} <${email}>`,
     subject: `New ${mode} from ${name}`,
-    text: [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Country: ${country || "Not provided"}`,
-      `Service: ${service || "Not provided"}`,
-      `Phone: ${phone || "Not provided"}`,
-      "",
-      message,
-    ].join("\n"),
+    text: [title, "", ...rows.map(([label, value]) => `${label}: ${value}`), "", "Message:", message].join("\n"),
+    html:
+      `<div style="font-family:Arial,Helvetica,sans-serif;color:#18231e;max-width:600px;line-height:1.5">` +
+      `<h2 style="margin:0 0 16px;font-size:18px">${title}</h2>` +
+      `<table style="border-collapse:collapse;width:100%">` +
+      rows
+        .map(
+          ([label, value]) =>
+            `<tr><td style="${cell};padding-right:16px;color:#5b6b61;white-space:nowrap;vertical-align:top">${label}</td><td style="${cell}">${escapeHtml(value)}</td></tr>`,
+        )
+        .join("") +
+      `</table>` +
+      `<p style="margin:20px 0 6px;color:#5b6b61">Message</p>` +
+      `<div style="white-space:pre-wrap;padding:14px 16px;background:#f6f3ec;border-radius:8px">${escapeHtml(message)}</div>` +
+      `<p style="margin:20px 0 0;font-size:12px;color:#8a968e">Sent from the Gloron website contact form. Reply to this email to answer ${escapeHtml(name)}.</p>` +
+      `</div>`,
   };
 }
