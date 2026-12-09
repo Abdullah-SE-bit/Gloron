@@ -17,9 +17,8 @@ export default function PrivacyPage() {
               not include sensitive personal information.
             </p>
             <p>
-              Submissions are sent through FormSubmit and delivered to {email}.
-              FormSubmit processes the content to provide its delivery service.
-              We use it to respond, understand your inquiry and keep our
+              Submissions are sent by our website to {email}.
+              We use them to respond, understand your inquiry and keep our
               business communications. Sending a form does not create a client
               relationship.
             </p>

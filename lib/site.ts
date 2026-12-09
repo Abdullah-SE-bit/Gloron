@@ -1,6 +1,5 @@
 // Contact details carried over from the AST website. Change them here only.
 export const CONTACT_EMAIL = "team@gloron.tech";
-export const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 export const WHATSAPP_DISPLAY = "+92 314 4807068";
 // wa.me takes the number with country code and no spaces or plus sign.
