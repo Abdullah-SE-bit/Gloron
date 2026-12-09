@@ -8,9 +8,9 @@ export const whatsappLink = (text: string) =>
 export const WHATSAPP_URL = whatsappLink("Hi Gloron, I'd like to talk about a project.");
 
 export const socialLinks = [
-  ["LinkedIn", "https://www.linkedin.com/company/ai-software-technology-solutions"],
+  ["LinkedIn", "https://www.linkedin.com/company/gloron"],
   ["Instagram", "https://instagram.com/gloron.tech"],
-  ["X", "https://x.com/ASTshcc"],
+  ["X", "https://x.com/GloronTech"],
 ] as const;
 
 export const SITE_ORIGIN =
