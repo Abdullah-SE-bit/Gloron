@@ -9,6 +9,20 @@ const mail = buildMail(read, "team@gloron.tech");
 assert.strictEqual(mail.subject, "New consultation from Ada Lovelace");
 assert.match(mail.text, /Phone: Not provided/);
 
+assert.match(mail.text, /^New consultation request\n/);
+assert.match(mail.text, /Message:\nHello$/);
+assert.match(mail.html, /<td[^>]*>Ada Lovelace<\/td>/);
+
+// The "Not sure yet" option sends the code "help"; the email must say it in words.
+const unsure = buildMail(readSubmission({ ...good, service: "help" })!, "team@gloron.tech");
+assert.match(unsure.text, /Service: Not sure yet\. Help me choose/);
+assert.ok(!/Service: help/.test(unsure.text) && !/>help</.test(unsure.html));
+
+// Visitor text must not become markup in the HTML copy.
+const markup = buildMail(readSubmission({ ...good, message: "<script>alert(1)</script> & more" })!, "team@gloron.tech");
+assert.ok(!markup.html.includes("<script>"));
+assert.match(markup.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt; &amp; more/);
+
 // A line break in the name must not add a header.
 const hostile = readSubmission({ ...good, name: "Eve\r\nBcc: spy@example.com" });
 assert.ok(hostile);
