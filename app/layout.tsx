@@ -9,6 +9,7 @@ import MobileBar from "../components/mobile-bar";
 import { faqs } from "../lib/faqs";
 import { projects } from "../lib/projects";
 import type { SearchItem } from "../lib/search";
+import { jsonLd, SITE_DESCRIPTION, siteGraph, X_HANDLE } from "../lib/seo";
 import { INDEXABLE, SITE_ORIGIN } from "../lib/site";
 import "../design/tokens/design-tokens.css";
 import "./globals.css";
@@ -19,15 +20,21 @@ const body = Onest({ subsets: ["latin"], variable: "--font-onest" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Custom software and AI for your business. | Gloron",
+    default: "Gloron | Custom Software & AI Development Company",
     template: "%s | Gloron",
   },
-  description:
-    "Gloron is a software and AI agency building web, mobile, e-commerce, automation and game projects.",
+  description: SITE_DESCRIPTION,
+  applicationName: "Gloron",
   robots: { index: INDEXABLE, follow: INDEXABLE },
-  icons: { icon: "/brand/gloron-icon.svg", apple: "/brand/gloron-icon.png" },
-  openGraph: { siteName: "Gloron", type: "website" },
-  twitter: { card: "summary_large_image" },
+  icons: {
+    icon: [
+      { url: "/brand/gloron-icon.svg", type: "image/svg+xml" },
+      { url: "/brand/gloron-icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/brand/gloron-icon.png",
+  },
+  openGraph: { siteName: "Gloron", type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image", site: X_HANDLE, creator: X_HANDLE },
 };
 
 const pages = [
@@ -60,14 +67,6 @@ const searchItems: SearchItem[] = [
   })),
 ];
 
-const organization = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Gloron",
-  url: SITE_ORIGIN,
-  logo: new URL("/brand/gloron-icon.png", SITE_ORIGIN).href,
-};
-
 export const viewport: Viewport = { themeColor: "#0a1710", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -83,7 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <PageTools />
         <MobileBar />
         <SmoothLinks />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteGraph()) }} />
       </body>
     </html>
   );

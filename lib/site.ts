@@ -13,10 +13,14 @@ export const socialLinks = [
   ["X", "https://x.com/GloronTech"],
 ] as const;
 
+// The live site. Vercel sets VERCEL_ENV=production only on the real production deployment, so previews
+// and local copies keep a local address and stay hidden from search engines.
+export const PRODUCTION_ORIGIN = "https://www.gloron.tech";
+const isProduction = process.env.VERCEL_ENV === "production";
 export const SITE_ORIGIN =
-  process.env.GLORON_SITE_ORIGIN ?? "http://127.0.0.1:3000";
+  process.env.GLORON_SITE_ORIGIN ?? (isProduction ? PRODUCTION_ORIGIN : "http://127.0.0.1:3000");
 // Only a deployment with a real origin should be indexed.
-export const INDEXABLE = Boolean(process.env.GLORON_SITE_ORIGIN);
+export const INDEXABLE = Boolean(process.env.GLORON_SITE_ORIGIN) || isProduction;
 
 export const testimonial = {
   quote:

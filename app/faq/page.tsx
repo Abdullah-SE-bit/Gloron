@@ -1,16 +1,18 @@
 import PageFrame from "../../components/page-frame";
 import { faqs } from "../../lib/faqs";
+import { faqPage, jsonLd, pageMetadata } from "../../lib/seo";
 
-export const metadata = {
-  title: "Frequently asked questions",
-  description:
-    "Answers about Gloron's services, project process, technology, pricing and how to start.",
-};
+export const metadata = pageMetadata(
+  "/faq",
+  "Frequently Asked Questions | Gloron",
+  "Answers about Gloron's services, project process, technology, pricing and how to start.",
+);
 
 export default function FaqPage() {
   const categories = [...new Set(faqs.map((faq) => faq.category))];
   return (
     <PageFrame active="/faq">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqPage(faqs)) }} />
       <section className="shell hero">
         <h1>Frequently asked questions</h1>
       </section>
