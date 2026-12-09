@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import PageFrame from "../../../components/page-frame";
 import { projects } from "../../../lib/projects";
+import { breadcrumbs, jsonLd, pageMetadata } from "../../../lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,10 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
+  const base = pageMetadata(`/work/${project.slug}`, `${project.title} | Gloron`, project.summary);
   return {
-    title: project.title,
-    description: project.summary,
-    openGraph: { images: project.image ? [project.image] : [] },
+    ...base,
+    openGraph: { ...base.openGraph, images: project.image ? [project.image] : base.openGraph?.images },
+    twitter: { ...base.twitter, images: project.image ? [project.image] : base.twitter?.images },
   };
 }
 
@@ -40,6 +42,12 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <PageFrame active="/work">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(breadcrumbs([["Home", "/"], ["Our work", "/work"], [project.title, `/work/${project.slug}`]])),
+        }}
+      />
       <section className="shell hero">
         <div className="hero-copy">
           <p>

@@ -14,14 +14,16 @@ const image = {
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
+  alternates: { canonical: "/about" },
   openGraph: {
     title,
     description,
+    url: "/about",
     siteName: "Gloron",
     type: "website",
     images: [image],
   },
-  twitter: { card: "summary_large_image", title, description, images: [image] },
+  twitter: { card: "summary_large_image", title, description, site: "@GloronTech", creator: "@GloronTech", images: [image] },
 };
 
 export default function AboutPage() {

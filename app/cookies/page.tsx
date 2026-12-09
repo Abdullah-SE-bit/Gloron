@@ -1,6 +1,7 @@
+import { pageMetadata } from "../../lib/seo";
 import LegalPage, { email } from "../../components/legal-page";
 
-export const metadata = { title: "Cookies and storage" };
+export const metadata = pageMetadata("/cookies", "Cookies and Storage | Gloron", "What Gloron stores in your browser, and why.");
 
 export default function CookiesPage() {
   return (

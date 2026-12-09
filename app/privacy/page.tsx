@@ -1,6 +1,7 @@
+import { pageMetadata } from "../../lib/seo";
 import LegalPage, { email } from "../../components/legal-page";
 
-export const metadata = { title: "Privacy notice" };
+export const metadata = pageMetadata("/privacy", "Privacy Notice | Gloron", "How Gloron handles the information you send through this website.");
 
 export default function PrivacyPage() {
   return (

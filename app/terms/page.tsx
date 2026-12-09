@@ -1,6 +1,7 @@
+import { pageMetadata } from "../../lib/seo";
 import LegalPage, { email } from "../../components/legal-page";
 
-export const metadata = { title: "Website terms" };
+export const metadata = pageMetadata("/terms", "Website Terms | Gloron", "The terms for using the Gloron website.");
 
 export default function TermsPage() {
   return (
