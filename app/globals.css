@@ -479,3 +479,5 @@ body:has(#nl-badge-frame) .page-tools { bottom: 4.5rem; }
   }
 }
 @keyframes deal-in { from { transform: translate(var(--from), 3rem); } }
+/* Set by the 3D scene when this device cannot hold a smooth frame rate. Phones already skip the blur (above). */
+html[data-lite] *, html[data-lite] *::before, html[data-lite] *::after { backdrop-filter: none !important; }
