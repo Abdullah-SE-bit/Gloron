@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, FORM_ENDPOINT } from "./site";
+import { CONTACT_EMAIL } from "./site";
 
 type FieldName =
   | "name"
@@ -230,7 +230,7 @@ export function enhanceContact(form: HTMLFormElement) {
     const value = (id: string) => String(data.get(id) ?? "").trim();
     const request = new AbortController();
     pending = request;
-    const timeout = setTimeout(() => request.abort(), 20000);
+    const timeout = setTimeout(() => request.abort(), 30000);
     button.setAttribute("aria-disabled", "true");
     button.textContent = "Sending…";
     setStatus("Sending your request.");
@@ -239,28 +239,22 @@ export function enhanceContact(form: HTMLFormElement) {
       // A filled honeypot is a bot: report success without sending.
       if (value("_honey")) sent = true;
       else {
-        const response = await fetch(FORM_ENDPOINT, {
+        const response = await fetch("/api/contact", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            _subject: `New ${mode} from ${value("name")}`,
-            _template: "table",
-            _captcha: "false",
-            _replyto: value("email"),
-            Name: value("name"),
-            Email: value("email"),
-            Country: value("country"),
-            Service: value("service"),
-            Phone: value("phone") || "Not provided",
-            Message: value("message"),
+            mode,
+            name: value("name"),
+            email: value("email"),
+            country: value("country"),
+            service: value("service"),
+            phone: value("phone"),
+            message: value("message"),
           }),
           signal: request.signal,
         });
         const result = await response.json();
-        sent = response.ok && String(result.success) === "true";
+        sent = response.ok && result.success === true;
       }
     } catch {
       sent = false;
