@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: "Gloron",
+  // Proves to Google Search Console that this site is ours. It is public by design.
+  verification: { google: "UuQh-MIetNmM2hdpB7c7hger7aEcN5LMwCsaogHBU7w" },
   robots: { index: INDEXABLE, follow: INDEXABLE },
   icons: {
     icon: [
